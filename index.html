@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt Avenir Pro – ma candidature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6F5;--card:#FFFFFF;--ink:#12262B;--muted:#4A5E63;--line:#BFCDD0;--accent:#FFC21A;--on-accent:#12262B;--focus:#0B6E83;--ok:#17724A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1A1E;--card:#15272C;--ink:#EAF1F2;--muted:#A9BCC0;--line:#34494F;--focus:#6CCFE3;--ok:#5FD39A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1A1E;--card:#15272C;--ink:#EAF1F2;--muted:#A9BCC0;--line:#34494F;--focus:#6CCFE3;--ok:#5FD39A;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:40rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+h1,h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,7vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.35rem;font-weight:600;margin-bottom:.9rem}
+.lead{color:var(--muted);margin:.6rem 0 1.1rem}
+.steps{margin:0 0 1.1rem;padding-left:1.3rem}
+.steps li{margin:.2rem 0}
+.note{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.8rem 1rem;font-size:.97rem;color:var(--muted);margin-bottom:1.4rem}
+.note strong{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--accent);border-radius:6px 14px 14px 6px;padding:1.1rem 1rem 1.2rem;margin-bottom:1.1rem}
+.field{margin-bottom:1rem}
+.field:last-child{margin-bottom:0}
+label,.lbl{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{display:block;font-weight:400;font-size:.9rem;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:.7rem .8rem}
+textarea{min-height:5.2rem;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.pill input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.pills{display:flex;gap:.6rem;flex-wrap:wrap}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pill span{display:inline-block;min-width:6.5rem;text-align:center;padding:.65rem 1.1rem;border:2px solid var(--line);border-radius:999px;font-weight:700;background:var(--bg)}
+.pill input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn{font:inherit;font-weight:800;min-height:3.1rem;padding:.7rem 1.4rem;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink);font-weight:700}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:.3rem}
+#out textarea{min-height:15rem;font-size:.92rem;line-height:1.45}
+#msg{min-height:1.5rem;margin:.6rem 0 0;font-weight:700;color:var(--ok)}
+#msg.err{color:var(--ink)}
+.next{margin:1rem 0 0;padding-left:1.3rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prépare ta candidature avec l’IA</h1>
+  <p class="lead">Un CV et une lettre de motivation qui te ressemblent, même si tu débutes.</p>
+  <ol class="steps">
+    <li>Remplis ta fiche ci-dessous.</li>
+    <li>Copie le prompt que la page crée pour toi.</li>
+    <li>Colle-le dans ton IA, avec l’offre d’emploi.</li>
+  </ol>
+  <p class="note"><strong>Ce que tu écris reste sur ton écran.</strong> Rien n’est envoyé ni enregistré ici : tes informations ne partent que si tu colles le prompt dans une IA. Sur un ordinateur partagé, ferme la page quand tu as fini.</p>
+
+  <div id="fields"></div>
+
+  <div class="row">
+    <button class="btn" id="gen" type="button">Créer mon prompt</button>
+    <button class="btn ghost" id="reset" type="button">Tout effacer</button>
+  </div>
+
+  <section class="card" id="out" hidden style="margin-top:1.4rem">
+    <h2>Ton prompt est prêt</h2>
+    <textarea id="result" readonly aria-label="Ton prompt complet"></textarea>
+    <div class="row"><button class="btn" id="copy" type="button">Copier mon prompt</button></div>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <ol class="next">
+      <li>Ouvre l’IA que ton établissement te conseille ou que tu utilises déjà.</li>
+      <li>Colle le prompt. Si tu n’as pas collé l’offre plus haut, joins-la (capture d’écran ou PDF).</li>
+      <li>Relis tout : tu dois pouvoir expliquer chaque phrase de ta candidature.</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+const SECTIONS=[
+{t:"Mes informations",f:[
+ ["nom","Nom / Prénom"],["age","Âge"],["ville","Ville"],
+ ["tel","Téléphone","Facultatif : tu peux l’ajouter toi-même dans ton CV.","tel","(je l’ajouterai moi-même dans mon CV)"],
+ ["mail","Adresse mail","Facultatif : tu peux l’ajouter toi-même dans ton CV.","email","(je l’ajouterai moi-même dans mon CV)"]]},
+{t:"Ma formation",f:[
+ ["etab","Établissement"],["diplome","Diplôme","","radio"],["filiere","Filière / spécialité"],["classe","Classe"]]},
+{t:"Mes expériences",f:[
+ ["stages","Entreprises dans lesquelles j’ai effectué des stages","","long"],
+ ["missions","Missions réalisées","","long"],
+ ["appris","Ce que j’ai appris","","long"],
+ ["autresexp","Autres expériences éventuelles (job, bénévolat, association)","","long"]]},
+{t:"Mes compétences",f:[
+ ["savoirfaire","Ce que je sais faire","","long"],
+ ["outils","Les outils, machines ou logiciels que je maîtrise","","long"],
+ ["comppro","Mes compétences professionnelles","","long"]]},
+{t:"Ma personnalité",f:[
+ ["qualites","Mes 3 principales qualités","","long"],
+ ["entourage","Ce que mon entourage apprécie chez moi","","long"],
+ ["bienfaire","Ce que je sais particulièrement bien faire","","long"]]},
+{t:"Mes loisirs et passions",f:[
+ ["sports","Mes sports et activités","","long"],
+ ["loisirs","Mes loisirs","","long"],
+ ["passions","Mes passions et hobbies","","long"],
+ ["asso","Mes activités associatives ou autres","","long"]]},
+{t:"Ma motivation",f:[
+ ["pourquoiposte","Pourquoi ce poste m’intéresse","","long"],
+ ["pourquoientr","Pourquoi je souhaite travailler dans cette entreprise","","long"],
+ ["dispos","Mes disponibilités","","long"]]}
+];
+const OFFRE=["offre","Colle ici l’offre d’emploi","Facultatif : sinon, joins-la dans l’IA (capture d’écran ou PDF).","long"];
+
+const $=id=>document.getElementById(id);
+const root=$("fields");
+
+function addField(card,[id,label,hint,kind]){
+  const w=document.createElement("div");w.className="field";
+  if(kind==="radio"){
+    const l=document.createElement("span");l.className="lbl";l.textContent=label;w.appendChild(l);
+    const p=document.createElement("div");p.className="pills";p.setAttribute("role","radiogroup");
+    ["CAP","BAC PRO"].forEach(v=>{
+      const lb=document.createElement("label");lb.className="pill";
+      lb.innerHTML='<input type="radio" name="diplome" value="'+v+'"><span>'+v+'</span>';
+      p.appendChild(lb);
+    });
+    w.appendChild(p);
+  }else{
+    const l=document.createElement("label");l.htmlFor=id;l.textContent=label;
+    if(hint){const h=document.createElement("span");h.className="hint";h.textContent=hint;l.appendChild(h);}
+    w.appendChild(l);
+    let el;
+    if(kind==="long"){el=document.createElement("textarea");}
+    else{el=document.createElement("input");el.type=(kind==="tel"||kind==="email")?kind:"text";}
+    el.id=id;el.name=id;el.autocomplete="off";
+    w.appendChild(el);
+  }
+  card.appendChild(w);
+}
+
+SECTIONS.forEach(s=>{
+  const c=document.createElement("section");c.className="card";
+  const h=document.createElement("h2");h.textContent=s.t;c.appendChild(h);
+  s.f.forEach(f=>addField(c,f));
+  root.appendChild(c);
+});
+const oc=document.createElement("section");oc.className="card";
+const oh=document.createElement("h2");oh.textContent="L’offre d’emploi";oc.appendChild(oh);
+addField(oc,OFFRE);root.appendChild(oc);
+
+function val(id){
+  if(id==="diplome"){const r=document.querySelector('input[name="diplome"]:checked');return r?r.value:"";}
+  return ($(id).value||"").trim();
+}
+
+const HEAD=`**TON OBJECTIF**
+
+Tu es un spécialiste du recrutement et de la création de CV et de lettres de motivation.
+
+Ton rôle est de m’aider à préparer une candidature pour répondre à une offre d’emploi.
+
+Je suis lycéen(ne) en CAP ou Bac Professionnel. Je souhaite obtenir une candidature professionnelle, personnalisée et adaptée au poste recherché, même si j’ai peu d’expérience.
+
+À partir de ma fiche et de l’offre d’emploi jointe, réalise :
+
+- Un CV adapté au poste.
+- Une lettre de motivation personnalisée.
+
+**1. MA FICHE DE CANDIDATURE**`;
+
+const TAIL=`**2. ANALYSE DE L’OFFRE D’EMPLOI**
+
+Analyse l’offre jointe et repère :
+
+- Les missions du poste.
+- Les compétences recherchées.
+- Les qualités attendues.
+- Les éléments de mon profil qui correspondent à l’offre.
+
+Fais ressortir mes points forts, même si je débute dans la vie professionnelle.
+
+Si une information importante manque, pose-moi une question avant de rédiger.
+
+**3. CRÉATION DE MON CV**
+
+Crée un CV professionnel, moderne et facile à lire.
+
+Il doit :
+
+- Être adapté à l’offre d’emploi.
+- Présenter ma formation et mes stages.
+- Valoriser mes compétences techniques et personnelles.
+- Mettre en avant mes qualités.
+- Intégrer mes loisirs et passions lorsqu’ils apportent un intérêt à ma candidature.
+
+Ajoute une phrase d’accroche courte (2 à 3 lignes maximum) qui donne envie au recruteur de découvrir mon profil.
+
+**4. CRÉATION DE MA LETTRE DE MOTIVATION**
+
+Rédige une lettre personnalisée d’une page maximum.
+
+Elle doit :
+
+- Présenter le poste recherché.
+- Expliquer mon intérêt pour l’entreprise.
+- Valoriser ma formation et mes expériences.
+- Faire ressortir mes qualités et ma personnalité.
+- Utiliser mes loisirs et passions pour illustrer certains traits de caractère lorsque cela est pertinent.
+- Montrer ma motivation et mon envie d’apprendre.
+
+La lettre doit être naturelle, sincère et adaptée à mon âge et à mon niveau de formation.
+
+**5. CONSIGNES IMPORTANTES**
+
+- Utilise un vocabulaire professionnel mais simple.
+- Ne présente pas mes stages comme des emplois.
+- Ne m’invente aucune expérience ou compétence.
+- Évite les phrases trop compliquées ou artificielles.
+- Ne répète pas exactement le contenu du CV dans la lettre.
+- Valorise mon potentiel et mes qualités, même sans expérience.
+- Adapte chaque candidature à l’entreprise et au poste.
+
+**6. MES DOCUMENTS À RÉCUPÉRER**
+
+Génère directement deux fichiers Word (.docx) modifiables et téléchargeables :
+
+1. **Mon CV** : une page si possible, moderne et professionnel.
+2. **Ma lettre de motivation** : une page maximum, personnalisée et prête à être envoyée après vérification.
+
+Avant de terminer, vérifie les coordonnées, les dates, l’orthographe et la cohérence des deux documents.
+
+**IMPORTANT :** Je dois pouvoir comprendre et expliquer tout ce qui est écrit dans ma candidature. Elle doit me ressembler et refléter réellement mon profil.`;
+
+function build(){
+  const parts=[HEAD];
+  SECTIONS.forEach(s=>{
+    const lines=["**"+s.t.toLocaleUpperCase("fr")+"**",""];
+    s.f.forEach(([id,label,,,empty])=>{
+      const v=val(id)||empty||"(non renseigné)";
+      lines.push("- "+label+" : "+v);
+    });
+    parts.push(lines.join("\n"));
+  });
+  const o=val("offre");
+  if(o)parts.push("**L’OFFRE D’EMPLOI**\n\n"+o);
+  parts.push(TAIL);
+  return parts.join("\n\n");
+}
+
+const result=$("result"),out=$("out"),msg=$("msg");
+function say(t,err){msg.textContent=t;msg.className=err?"err":"";}
+
+$("gen").addEventListener("click",()=>{
+  result.value=build();
+  out.hidden=false;say("");
+  const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  out.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});
+});
+
+$("copy").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(result.value);
+    say("Copié ! Tu peux le coller dans ton IA.");
+  }catch(e){
+    result.focus();result.select();
+    let ok=false;try{ok=document.execCommand("copy");}catch(_){}
+    say(ok?"Copié ! Tu peux le coller dans ton IA.":"La copie automatique a échoué : appuie longuement sur le texte, choisis « Tout sélectionner », puis « Copier ».",!ok);
+  }
+});
+
+let armed=null;
+$("reset").addEventListener("click",e=>{
+  const b=e.currentTarget;
+  if(!armed){
+    b.textContent="Confirmer l’effacement";
+    armed=setTimeout(()=>{b.textContent="Tout effacer";armed=null;},4000);
+    return;
+  }
+  clearTimeout(armed);armed=null;b.textContent="Tout effacer";
+  root.querySelectorAll("input[type=text],input[type=email],input[type=tel],textarea").forEach(el=>{el.value="";});
+  root.querySelectorAll("input[type=radio]").forEach(r=>{r.checked=false;});
+  result.value="";out.hidden=true;
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
